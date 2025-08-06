@@ -1,0 +1,77 @@
+package com.geospatial.model;
+
+import java.time.LocalDate;
+import java.util.Objects;
+
+public class Pessoa {
+  private Integer id;
+
+  private String nome;
+  private LocalDate dataDeNascimento;
+
+  private LocalDate dataDeAdmissao;
+
+  public Pessoa(Integer id, String nome, LocalDate dataDeNascimento, LocalDate dataDeAdmissao) {
+
+    this.id = id;
+    this.nome = nome;
+    this.dataDeNascimento = dataDeNascimento;
+    this.dataDeAdmissao = dataDeAdmissao;
+
+  }
+
+  public Integer getId() {
+
+    return id;
+
+  }
+
+  public void setId(Integer id) {
+
+    this.id = id;
+  }
+
+  public String getNome() {
+
+    return nome;
+  }
+
+  public void setNome(String nome) {
+
+    this.nome = nome;
+  }
+
+  public LocalDate getDataDeNascimento() {
+
+    return dataDeNascimento;
+  }
+
+  public void setDataDeNascimento(LocalDate dataDeNascimento) {
+
+    this.dataDeNascimento = dataDeNascimento;
+  }
+
+  public LocalDate getDataDeAdmissao() {
+
+    return dataDeAdmissao;
+  }
+
+  public void setDataDeAdmissao(LocalDate dataDeAdmissao) {
+    this.dataDeAdmissao = dataDeAdmissao;
+  }
+
+  @Override
+  public boolean equals(Object o) {
+
+    if (this == o) return true;
+    if (!(o instanceof Pessoa)) return false;
+    Pessoa pessoa = (Pessoa) o;
+    return Objects.equals(id, pessoa.id);
+  }
+
+  @Override
+  public int hashCode() {
+
+    return Objects.hash(id);
+  }
+}
